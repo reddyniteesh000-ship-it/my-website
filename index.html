@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHADOW SYNDICATE | Player Auction</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h2>👑 SHADOW SYNDICATE</h2>
+    <p>FREE FIRE PLAYER AUCTION</p>
+  </header>
+
+  <main>
+
+    <section id="home" class="page active">
+      <h1>PLAYER AUCTION</h1>
+      <p>Create a room or join an existing auction.</p>
+
+      <button onclick="showPage('hostPage')">CREATE ROOM</button>
+      <button class="secondary" onclick="showPage('joinPage')">JOIN ROOM</button>
+    </section>
+
+    <section id="hostPage" class="page">
+      <h2>Create Auction Room</h2>
+      <input id="hostName" placeholder="Enter host name">
+      <button onclick="createRoom()">CREATE</button>
+      <button class="secondary" onclick="showPage('home')">BACK</button>
+    </section>
+
+    <section id="joinPage" class="page">
+      <h2>Join Auction Room</h2>
+      <input id="joinCode" placeholder="Enter room code">
+      <input id="joinName" placeholder="Enter your name">
+
+      <select id="joinRole">
+        <option value="captain">Captain</option>
+        <option value="observer">Observer</option>
+      </select>
+
+      <button onclick="joinRoom()">JOIN ROOM</button>
+      <button class="secondary" onclick="showPage('home')">BACK</button>
+    </section>
+
+    <section id="lobbyPage" class="page">
+      <h2>WAITING ROOM</h2>
+      <h3>Room Code: <span id="roomCodeDisplay">------</span></h3>
+      <p id="lobbyStatus">Waiting for members...</p>
+
+      <h3>Room Members</h3>
+      <div id="memberList"></div>
+
+      <button id="startAuctionBtn" onclick="startAuction()">
+        START AUCTION
+      </button>
+      <button class="secondary" onclick="leaveRoom()">LEAVE ROOM</button>
+    </section>
+
+    <section id="auctionPage" class="page">
+      <h2>LIVE AUCTION</h2>
+      <p id="auctionStatus">Auction waiting...</p>
+
+      <div class="teams">
+        <div class="team">
+          <h3>TEAM ALPHA</h3>
+          <h2 id="alphaPoints">5000</h2>
+          <p>Points</p>
+          <div id="alphaPlayers"></div>
+        </div>
+
+        <div class="team">
+          <h3>TEAM BRAVO</h3>
+          <h2 id="bravoPoints">5000</h2>
+          <p>Points</p>
+          <div id="bravoPlayers"></div>
+        </div>
+      </div>
+
+      <div id="auctionControls">
+        <input id="playerName" placeholder="Player name">
+        <input id="basePrice" type="number" placeholder="Base price">
+        <button onclick="addPlayer()">ADD PLAYER</button>
+
+        <h3 id="currentPlayer">No player selected</h3>
+
+        <input id="bidAmount" type="number" placeholder="Enter bid">
+        <button onclick="placeBid('alpha')">ALPHA BID</button>
+        <button onclick="placeBid('bravo')">BRAVO BID</button>
+
+        <button onclick="finishPlayer('sold')">SOLD</button>
+        <button class="secondary" onclick="finishPlayer('unsold')">UNSOLD</button>
+      </div>
+    </section>
+
+    <p id="message"></p>
+
+  </main>
+
+  <footer>
+    <p>SHADOW SYNDICATE © 2026</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,180 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080811;
+  color: white;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.topbar {
+  background: #121222;
+  padding: 22px 10px;
+  border-bottom: 2px solid #8b36ff;
+}
+
+.topbar h2 {
+  color: #c18aff;
+  font-size: 23px;
+  letter-spacing: 1px;
+}
+
+.topbar p {
+  color: #aaa;
+  font-size: 11px;
+  margin-top: 7px;
+  letter-spacing: 3px;
+}
+
+main {
+  width: 92%;
+  max-width: 600px;
+  margin: 35px auto;
+}
+
+.page {
+  display: none;
+  background: #141424;
+  border: 1px solid #34304c;
+  border-radius: 15px;
+  padding: 25px 18px;
+  box-shadow: 0 8px 30px #0008;
+}
+
+.page.active {
+  display: block;
+}
+
+h1 {
+  color: #c18aff;
+  margin: 20px 0;
+  font-size: 30px;
+}
+
+h2 {
+  color: #c18aff;
+  margin-bottom: 15px;
+}
+
+h3 {
+  margin: 15px 0;
+}
+
+p {
+  color: #bbb;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 13px 0;
+  border: 1px solid #51416c;
+  border-radius: 8px;
+  background: #090912;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #a855f7;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #7025c9, #a13bff);
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button.secondary {
+  background: #29293c;
+  border: 1px solid #51416c;
+}
+
+#roomCodeDisplay {
+  color: #e0baff;
+  letter-spacing: 3px;
+  font-size: 25px;
+}
+
+#memberList {
+  background: #090912;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: left;
+  min-height: 50px;
+}
+
+.member {
+  padding: 10px;
+  border-bottom: 1px solid #333;
+}
+
+.teams {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.team {
+  flex: 1;
+  min-width: 0;
+  background: #202036;
+  border: 1px solid #7b39bb;
+  border-radius: 10px;
+  padding: 12px 5px;
+}
+
+.team h3 {
+  font-size: 14px;
+  color: #d4a8ff;
+}
+
+.team h2 {
+  font-size: 24px;
+  color: #fff;
+}
+
+.team p {
+  font-size: 12px;
+}
+
+#message {
+  margin-top: 15px;
+  color: #d4a8ff;
+}
+
+footer {
+  padding: 20px;
+  color: #777;
+  font-size: 12px;
+}
+
+@media (max-width: 380px) {
+  .teams {
+    flex-direction: column;
+  }
+}
+
